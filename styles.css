@@ -1,193 +1,191 @@
 :root {
-    --primary-color: #8c1d40;
-    --primary-hover: #6d1531;
-    --secondary-color: #ffc627;
-    --text-color: #222222;
-    --bg-color: #f9f9f9;
-    --card-bg: #ffffff;
-    --border-color: #e0e0e0;
-    --max-width: 900px;
+    --bg-page: #f8f7f4;
+    --bg-surface: #ffffff;
+    --text-main: #1b1b1f;
+    --text-muted: #555560;
+    --accent: #7a1c3b;
+    --accent-hover: #5c132b;
+    --border-subtle: #e4e2dc;
+    --radius: 12px;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    color: var(--text-main);
+    background-color: var(--bg-page);
+    overflow-x: hidden;
+}
+
+header,
+main,
+footer {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(14px, 4vw, 48px);
+}
+
+/* Header & Navigation */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+header h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+    line-height: 1.2;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    list-style: none;
     margin: 0;
     padding: 0;
 }
 
-body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    line-height: 1.6;
-    color: var(--text-color);
-    background-color: var(--bg-color);
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-header {
-    background-color: #ffffff;
-    border-bottom: 1px solid var(--border-color);
-    padding: 1.5rem 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-}
-
-@media (min-width: 600px) {
-    header {
-        flex-direction: row;
-        justify-content: space-between;
-    }
-}
-
-header h1 {
-    font-size: 1.5rem;
-    color: var(--primary-color);
-}
-
-nav ul {
-    list-style: none;
-    display: flex;
-    gap: 1.5rem;
-}
-
 nav a {
+    display: inline-block;
+    padding: 0.35rem 0.25rem;
+    color: var(--text-main);
     text-decoration: none;
-    color: var(--text-color);
     font-weight: 500;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    border-bottom: 2px solid transparent;
 }
 
 nav a:hover,
 nav a[aria-current="page"] {
-    color: var(--primary-color);
-    border-bottom: 2px solid var(--primary-color);
-    padding-bottom: 2px;
+    color: var(--accent);
+    border-bottom-color: var(--accent);
 }
 
+/* Main & Project Sections */
 main {
-    max-width: var(--max-width);
-    width: 100%;
-    margin: 2rem auto;
-    padding: 0 1.5rem;
-    flex: 1;
+    padding-top: clamp(1.5rem, 3vw, 2.75rem);
+    padding-bottom: clamp(2rem, 4vw, 3.5rem);
 }
 
-section {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+.project-category {
+    margin-bottom: clamp(2rem, 4vw, 3.25rem);
 }
 
-h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: var(--primary-color);
+.project-category h2 {
+    margin: 0 0 1.15rem;
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    line-height: 1.25;
 }
 
-h3 {
-    font-size: 1.15rem;
-    margin-bottom: 0.5rem;
-}
-
-p {
-    margin-bottom: 0.75rem;
-}
-
-ul {
-    margin-left: 1.25rem;
-    margin-bottom: 0.75rem;
-}
-
-li {
-    margin-bottom: 0.35rem;
-}
-
-/* Responsive project card grid */
+/* Responsive Grid: 1 col small -> 2 cols medium -> 3 cols wide */
 .card-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
-    margin-top: 1rem;
+    width: 100%;
 }
 
 @media (min-width: 560px) {
     .card-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
     }
 }
 
-@media (min-width: 820px) {
+@media (min-width: 900px) {
     .card-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.75rem;
     }
 }
 
+/* Project Cards */
 .project-card {
     display: flex;
     flex-direction: column;
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-top: 4px solid var(--secondary-color);
-    border-radius: 8px;
+    min-width: 0;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow);
 }
 
 .project-card img {
+    display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    display: block;
-    background-color: #ececec;
 }
 
 .card-body {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 1rem;
+    padding: clamp(1rem, 2vw, 1.35rem);
+    gap: 0.6rem;
+}
+
+.card-body h3 {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 
 .card-body p {
-    font-size: 0.92rem;
+    margin: 0 0 0.4rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
     flex: 1;
-    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
 }
 
-.btn-link,
-button {
-    display: inline-block;
+.btn-link {
     align-self: flex-start;
-    background-color: var(--primary-color);
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    background-color: var(--accent);
     color: #ffffff;
     text-decoration: none;
-    border: none;
-    border-radius: 4px;
-    padding: 0.55rem 1.1rem;
-    font-size: 0.92rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
 }
 
-.btn-link:hover,
-.btn-link:focus-visible,
-button:hover,
-button:focus-visible {
-    background-color: var(--primary-hover);
+.btn-link:hover {
+    background-color: var(--accent-hover);
 }
 
+/* Footer */
 footer {
-    text-align: center;
-    padding: 1.5rem;
-    background-color: #ffffff;
-    border-top: 1px solid var(--border-color);
-    font-size: 0.85rem;
-    color: #666666;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 0;
 }
