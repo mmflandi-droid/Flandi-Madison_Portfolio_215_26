@@ -219,6 +219,14 @@ main > h2 + p {
     letter-spacing: -0.015em;
     border-bottom: 1px solid var(--border-subtle);
 }
+/* Photo Disclaimer */
+.photo-disclaimer {
+    margin: 0.75rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+    font-style: italic;
+}
 
 .card-grid {
     display: grid;
